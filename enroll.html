@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Enroll at Good Life Daycare — Schedule a tour, contact us, and join our family in Delaware County, PA." />
+  <title>Enroll | Good Life Daycare</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Good Life Daycare" class="logo-img" />
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="programs.html">Programs</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="families.html">Our Families</a>
+        <a href="enroll.html" class="btn-nav active">Enroll Now</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <div class="page-hero">
+    <div class="container">
+      <span class="page-hero-emoji">🎉</span>
+      <h1>Join the <span class="highlight">Good Life</span> Family</h1>
+      <p>We'd love to meet you! Fill out the form below to schedule a tour or ask us anything — we respond within 24 hours.</p>
+    </div>
+  </div>
+
+  <!-- ENROLL -->
+  <section class="enroll-section">
+    <div class="container enroll-grid">
+
+      <!-- Form -->
+      <div class="enroll-form-card reveal">
+        <h2>Schedule a Tour 🌻</h2>
+        <p>Tell us about your family and we'll reach out to set up a time that works for you.</p>
+
+        <form id="enrollForm">
+          <div class="form-group">
+            <label for="parentName">Parent / Guardian Name *</label>
+            <input type="text" id="parentName" name="parentName" placeholder="Your full name" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="you@email.com" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="(610) 555-0000" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="childAge">Child's Age Group *</label>
+              <select id="childAge" name="childAge" required>
+                <option value="">Select age group</option>
+                <option value="infant">Infant (6 wks – 12 mo)</option>
+                <option value="toddler">Toddler (1 – 2 yrs)</option>
+                <option value="twos">Twos (2 – 3 yrs)</option>
+                <option value="preschool">Pre-School (3 – 4 yrs)</option>
+                <option value="prek">Pre-K (4 – 5 yrs)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="startDate">Desired Start</label>
+              <select id="startDate" name="startDate">
+                <option value="">When are you looking?</option>
+                <option value="asap">As Soon As Possible</option>
+                <option value="fall2026">Fall 2026</option>
+                <option value="jan2027">January 2027</option>
+                <option value="other">Other / Not Sure</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Questions or Notes (optional)</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us about your child or anything you'd like us to know..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-orange btn-full" style="font-size: 1.05rem;">
+            Request a Tour 🎉
+          </button>
+          <p class="form-note">We'll follow up within 24 hours. No spam, ever. 🙏</p>
+        </form>
+
+        <div class="form-success" id="formSuccess" style="display:none;">
+          <div class="success-emoji">🌻</div>
+          <h3>Thank You!</h3>
+          <p>We'll reach out within 24 hours to confirm your tour date. We can't wait to meet your family!</p>
+          <a href="index.html" class="btn btn-green" style="margin-top: 16px; display: inline-flex;">← Back to Home</a>
+        </div>
+      </div>
+
+      <!-- Sidebar info -->
+      <div class="enroll-info">
+
+        <div class="steps-card reveal">
+          <h4>How It Works</h4>
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div><strong>Submit the Form</strong><span>Tell us about your family</span></div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div><strong>We'll Call You</strong><span>Within 24 hours to schedule</span></div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div><strong>Come for a Tour</strong><span>See the classrooms &amp; meet the team</span></div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div><strong>Enroll Your Child</strong><span>Complete paperwork &amp; start!</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card reveal">
+          <div class="info-icon">📍</div>
+          <h4>Location</h4>
+          <p>Delaware County, PA<br />Greater Philadelphia Area</p>
+          <a href="#" class="info-link">Get Directions →</a>
+        </div>
+
+        <div class="info-card reveal">
+          <div class="info-icon">📞</div>
+          <h4>Call or Text Us</h4>
+          <p>(610) 555-0123</p>
+          <a href="tel:6105550123" class="info-link">Call Now →</a>
+        </div>
+
+        <div class="info-card reveal">
+          <div class="info-icon">🕐</div>
+          <h4>Office Hours</h4>
+          <p>Monday – Friday<br />6:30 AM – 6:00 PM</p>
+          <span class="open-badge"><span>●</span> Open Today</span>
+        </div>
+
+        <div class="info-card reveal">
+          <div class="info-icon">✉️</div>
+          <h4>Email Us</h4>
+          <p>hello@goodlifedaycare.com</p>
+          <a href="mailto:hello@goodlifedaycare.com" class="info-link">Send Email →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <div class="footer-logo"><img src="logo.png" alt="Good Life Daycare" class="logo-img" /><p class="footer-tagline">Nurturing children in faith, love, and learning — in the heart of Delaware County, PA.</p><div class="footer-verse"><em>"I have come that they may have life, and have it to the full."</em><br /><span>— John 10:10</span></div></div>
+        <div class="footer-col"><h5>Explore</h5><a href="index.html">Home</a><a href="programs.html">Our Programs</a><a href="schedule.html">Daily Schedule</a><a href="families.html">Our Families</a><a href="enroll.html">Enroll Now</a></div>
+        <div class="footer-col"><h5>Programs</h5><a href="programs.html">Infant Care</a><a href="programs.html">Toddler Room</a><a href="programs.html">Twos Program</a><a href="programs.html">Pre-School (3s)</a><a href="programs.html">Pre-K (4s &amp; 5s)</a></div>
+        <div class="footer-col"><h5>Contact</h5><p>📍 Delaware County, PA</p><p>📞 (610) 555-0123</p><p>✉️ hello@goodlifedaycare.com</p><p>🕐 Mon–Fri · 6:30 AM – 6:00 PM</p><div class="footer-social"><a href="#" class="social-btn">f</a><a href="#" class="social-btn">📸</a></div></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container footer-bottom-inner"><p>&copy; 2026 Good Life Daycare. All rights reserved.</p><div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div></div></div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>

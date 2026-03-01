@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Good Life Daycare Daily Schedule — See how we structure each day for learning, faith, play, and rest." />
+  <title>Schedule | Good Life Daycare</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Good Life Daycare" class="logo-img" />
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="programs.html">Programs</a>
+        <a href="schedule.html" class="active">Schedule</a>
+        <a href="families.html">Our Families</a>
+        <a href="enroll.html" class="btn-nav">Enroll Now</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <div class="page-hero">
+    <div class="container">
+      <span class="page-hero-emoji">🕐</span>
+      <h1>A Day at <span class="highlight">Good Life</span></h1>
+      <p>Every hour is thoughtfully planned to balance learning, faith, play, and rest. Tap any block to see what happens inside!</p>
+    </div>
+  </div>
+
+  <!-- SCHEDULE -->
+  <section class="schedule-section">
+    <div class="container">
+
+      <div class="schedule-intro reveal">
+        <h2 class="section-title">Structure, Play &amp; <span class="highlight-g">Purpose</span></h2>
+        <p>Children thrive with predictable routines. Our daily schedule gives kids the security of knowing what comes next — while keeping every moment joyful and meaningful.</p>
+      </div>
+
+      <div class="sched-grid">
+
+        <div class="sched-block reveal" onclick="toggleSched(this)">
+          <div class="sched-time">6:30 – 9:00 AM</div>
+          <div class="sched-head">
+            <span class="sched-icon">🌅</span>
+            <h4>Arrival &amp; Free Play</h4>
+          </div>
+          <span class="sched-tag tag-arrive">Arrival</span>
+          <p>Children settle in and choose from quiet morning activities.</p>
+          <div class="sched-detail">
+            Soft music plays as children arrive. Teachers greet each child warmly by name. Activity choices include puzzles, books, drawing, and building blocks. A calm, welcoming start to every day.
+          </div>
+        </div>
+
+        <div class="sched-block featured reveal" onclick="toggleSched(this)">
+          <div class="sched-time">9:00 – 9:30 AM</div>
+          <div class="sched-head">
+            <span class="sched-icon">🙏</span>
+            <h4>Morning Circle &amp; Chapel</h4>
+          </div>
+          <span class="sched-tag tag-faith">Faith ✝</span>
+          <p>Prayer, Bible story, worship song, and character lesson.</p>
+          <div class="sched-detail">
+            The highlight of our day! The whole class gathers together for prayer, a Bible story told with puppets or felt boards, a worship song with movements, and a short character lesson. Children love this special time.
+          </div>
+        </div>
+
+        <div class="sched-block reveal" onclick="toggleSched(this)">
+          <div class="sched-time">9:30 – 11:00 AM</div>
+          <div class="sched-head">
+            <span class="sched-icon">📚</span>
+            <h4>Learning Centers</h4>
+          </div>
+          <span class="sched-tag tag-learn">Learning</span>
+          <p>Literacy, math, science, and art in small groups.</p>
+          <div class="sched-detail">
+            Teacher-guided small groups rotate through centers: reading corner, math manipulatives, science discovery table, writing station, and dramatic play. Each center is age-appropriate and intentionally designed.
+          </div>
+        </div>
+
+        <div class="sched-block reveal" onclick="toggleSched(this)">
+          <div class="sched-time">11:00 – 11:45 AM</div>
+          <div class="sched-head">
+            <span class="sched-icon">🌿</span>
+            <h4>Outdoor Play</h4>
+          </div>
+          <span class="sched-tag tag-play">Play</span>
+          <p>Fresh air, big body movement, and free play outside.</p>
+          <div class="sched-detail">
+            Our fully fenced, age-appropriate playground has climbing structures, a sandbox, tricycle path, and open grass area. Outdoor time happens in all seasons — we dress for the weather! Structured games and free exploration.
+          </div>
+        </div>
+
+        <div class="sched-block reveal" onclick="toggleSched(this)">
+          <div class="sched-time">11:45 AM – 12:30 PM</div>
+          <div class="sched-head">
+            <span class="sched-icon">🍽️</span>
+            <h4>Lunch &amp; Grace</h4>
+          </div>
+          <span class="sched-tag tag-meal">Mealtime</span>
+          <p>Nutritious hot lunch prepared fresh. We say grace together.</p>
+          <div class="sched-detail">
+            A home-cooked hot lunch is served daily — included in tuition, no lunchbox needed! Children wash hands, set the table together, and say a blessing before eating. Family-style meals build community and manners.
+          </div>
+        </div>
+
+        <div class="sched-block reveal" onclick="toggleSched(this)">
+          <div class="sched-time">12:30 – 2:30 PM</div>
+          <div class="sched-head">
+            <span class="sched-icon">😴</span>
+            <h4>Rest &amp; Quiet Time</h4>
+          </div>
+          <span class="sched-tag tag-rest">Rest</span>
+          <p>Nap or quiet rest on individual cots with soft music.</p>
+          <div class="sched-detail">
+            Each child has their own labeled cot and blanket. Soft Christian instrumental music plays. Younger children nap; older Pre-K students may rest and look at books quietly. Lights are dimmed for a calm atmosphere.
+          </div>
+        </div>
+
+        <div class="sched-block reveal" onclick="toggleSched(this)">
+          <div class="sched-time">2:30 – 3:00 PM</div>
+          <div class="sched-head">
+            <span class="sched-icon">🍎</span>
+            <h4>Afternoon Snack</h4>
+          </div>
+          <span class="sched-tag tag-meal">Snack</span>
+          <p>A healthy snack to refuel after rest time.</p>
+          <div class="sched-detail">
+            Nutritious afternoon snacks — fresh fruit, veggies with hummus, cheese and crackers, or yogurt. We follow allergy-safe practices and accommodate dietary needs with advance notice.
+          </div>
+        </div>
+
+        <div class="sched-block reveal" onclick="toggleSched(this)">
+          <div class="sched-time">3:00 – 4:30 PM</div>
+          <div class="sched-head">
+            <span class="sched-icon">🎨</span>
+            <h4>Afternoon Enrichment</h4>
+          </div>
+          <span class="sched-tag tag-art">Creative</span>
+          <p>Art projects, music, and a second outdoor play session.</p>
+          <div class="sched-detail">
+            Rotating enrichment activities: art studio, music and movement, STEM building, dramatic play, or second outdoor time. This is a favorite — children have more ownership over their choices and energy is high!
+          </div>
+        </div>
+
+        <div class="sched-block reveal" onclick="toggleSched(this)">
+          <div class="sched-time">4:30 – 6:00 PM</div>
+          <div class="sched-head">
+            <span class="sched-icon">🌙</span>
+            <h4>Wind Down &amp; Pick-Up</h4>
+          </div>
+          <span class="sched-tag tag-arrive">Pick-Up</span>
+          <p>Calm activities as families arrive. Daily report shared.</p>
+          <div class="sched-detail">
+            Children transition to quiet, calming activities — books, puzzles, drawing. As each family arrives, teachers share a verbal and written daily report: what your child ate, napped, played, and learned. Every child is sent home with a smile.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Hours info box -->
+      <div class="reveal" style="margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px;">
+        <div style="background: var(--white); border: 2.5px solid var(--border); border-radius: var(--radius-xl); padding: 24px 20px; box-shadow: var(--shadow); text-align: center;">
+          <div style="font-size: 2rem; margin-bottom: 8px;">🕐</div>
+          <h4 style="font-weight: 900; margin-bottom: 4px;">Hours</h4>
+          <p style="font-size: .9rem; font-weight: 600; color: var(--text-soft);">Monday – Friday<br />6:30 AM – 6:00 PM</p>
+        </div>
+        <div style="background: var(--orange-light); border: 2.5px solid var(--orange); border-radius: var(--radius-xl); padding: 24px 20px; box-shadow: var(--shadow); text-align: center;">
+          <div style="font-size: 2rem; margin-bottom: 8px;">🍽️</div>
+          <h4 style="font-weight: 900; margin-bottom: 4px;">Meals Included</h4>
+          <p style="font-size: .9rem; font-weight: 600; color: var(--text-soft);">Breakfast, lunch &amp;<br />afternoon snack daily</p>
+        </div>
+        <div style="background: var(--green-light); border: 2.5px solid var(--green); border-radius: var(--radius-xl); padding: 24px 20px; box-shadow: var(--shadow); text-align: center;">
+          <div style="font-size: 2rem; margin-bottom: 8px;">📱</div>
+          <h4 style="font-weight: 900; margin-bottom: 4px;">Daily Updates</h4>
+          <p style="font-size: .9rem; font-weight: 600; color: var(--text-soft);">Photos &amp; milestones<br />sent throughout the day</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <div class="footer-logo"><img src="logo.png" alt="Good Life Daycare" class="logo-img" /><p class="footer-tagline">Nurturing children in faith, love, and learning — in the heart of Delaware County, PA.</p><div class="footer-verse"><em>"I have come that they may have life, and have it to the full."</em><br /><span>— John 10:10</span></div></div>
+        <div class="footer-col"><h5>Explore</h5><a href="index.html">Home</a><a href="programs.html">Our Programs</a><a href="schedule.html">Daily Schedule</a><a href="families.html">Our Families</a><a href="enroll.html">Enroll Now</a></div>
+        <div class="footer-col"><h5>Programs</h5><a href="programs.html">Infant Care</a><a href="programs.html">Toddler Room</a><a href="programs.html">Twos Program</a><a href="programs.html">Pre-School (3s)</a><a href="programs.html">Pre-K (4s &amp; 5s)</a></div>
+        <div class="footer-col"><h5>Contact</h5><p>📍 Delaware County, PA</p><p>📞 (610) 555-0123</p><p>✉️ hello@goodlifedaycare.com</p><p>🕐 Mon–Fri · 6:30 AM – 6:00 PM</p><div class="footer-social"><a href="#" class="social-btn">f</a><a href="#" class="social-btn">📸</a></div></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container footer-bottom-inner"><p>&copy; 2026 Good Life Daycare. All rights reserved.</p><div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div></div></div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Good Life Daycare Programs — Infant, Toddler, Twos, Pre-School, and Pre-K programs in Delaware County, PA." />
+  <title>Programs | Good Life Daycare</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Good Life Daycare" class="logo-img" />
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="programs.html" class="active">Programs</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="families.html">Our Families</a>
+        <a href="enroll.html" class="btn-nav">Enroll Now</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <div class="page-hero">
+    <div class="container">
+      <span class="page-hero-emoji">📚</span>
+      <h1>Our <span class="highlight">Programs</span></h1>
+      <p>Age-appropriate care and education for every stage — from infants to Pre-K. Click any program to learn more!</p>
+    </div>
+  </div>
+
+  <!-- PROGRAMS -->
+  <section class="programs-section">
+    <div class="container">
+      <div class="programs-grid">
+
+        <!-- Infant -->
+        <div class="prog-card reveal" id="card-infant">
+          <div class="prog-card-head">
+            <div class="prog-card-emoji">🍼</div>
+            <div class="prog-card-info">
+              <span class="prog-age-tag">6 weeks – 12 months</span>
+              <h3>Infant Care</h3>
+              <span class="ratio-badge">👶 2:1 Ratio</span>
+            </div>
+          </div>
+          <div class="prog-card-body">
+            Gentle, responsive care in a calm, nurturing environment. We follow each baby's individual schedule for feeding, sleeping, and play — always in close communication with parents.
+          </div>
+          <div class="prog-card-toggle" onclick="toggleCard('card-infant')">
+            See what's included <span class="toggle-arrow">▼</span>
+          </div>
+          <div class="prog-card-details">
+            <div class="prog-card-details-inner">
+              <ul class="detail-list">
+                <li>Individual feeding and sleep schedules honored</li>
+                <li>Sensory play — textures, sounds, colors</li>
+                <li>Tummy time and motor skill development</li>
+                <li>Lullabies, singing, and soft music</li>
+                <li>Daily photo and activity updates to parents</li>
+                <li>Low 2:1 teacher-to-child ratio for close care</li>
+                <li>Christian lullabies and gentle prayer time</li>
+              </ul>
+              <a href="enroll.html" class="detail-enroll">Enroll in Infant Care →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toddler -->
+        <div class="prog-card reveal" id="card-toddler">
+          <div class="prog-card-head">
+            <div class="prog-card-emoji">🧸</div>
+            <div class="prog-card-info">
+              <span class="prog-age-tag">1 – 2 years</span>
+              <h3>Toddler Room</h3>
+              <span class="ratio-badge">👦 3:1 Ratio</span>
+            </div>
+          </div>
+          <div class="prog-card-body">
+            Curious explorers grow through guided play, music, movement, and early language activities. This is where big personalities start to bloom — and we celebrate every one!
+          </div>
+          <div class="prog-card-toggle" onclick="toggleCard('card-toddler')">
+            See what's included <span class="toggle-arrow">▼</span>
+          </div>
+          <div class="prog-card-details">
+            <div class="prog-card-details-inner">
+              <ul class="detail-list">
+                <li>Language development through songs, books, and conversation</li>
+                <li>Music, movement, and dance activities daily</li>
+                <li>Sensory bins, water play, and art exploration</li>
+                <li>Bible story time with felt boards and puppets</li>
+                <li>Outdoor play on age-appropriate equipment</li>
+                <li>Social skills: sharing, taking turns, gentle hands</li>
+                <li>Daily parent communication log</li>
+              </ul>
+              <a href="enroll.html" class="detail-enroll">Enroll in Toddler Room →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Twos -->
+        <div class="prog-card reveal" id="card-twos">
+          <div class="prog-card-head">
+            <div class="prog-card-emoji">🖍️</div>
+            <div class="prog-card-info">
+              <span class="prog-age-tag">2 – 3 years</span>
+              <h3>Twos Program</h3>
+              <span class="ratio-badge">✏️ 4:1 Ratio</span>
+            </div>
+          </div>
+          <div class="prog-card-body">
+            Independence blossoms here! Children build social skills, creativity, and early academic foundations through hands-on learning centers and loving teacher guidance.
+          </div>
+          <div class="prog-card-toggle" onclick="toggleCard('card-twos')">
+            See what's included <span class="toggle-arrow">▼</span>
+          </div>
+          <div class="prog-card-details">
+            <div class="prog-card-details-inner">
+              <ul class="detail-list">
+                <li>Art &amp; craft projects — painting, collage, sculpting</li>
+                <li>Potty training support and celebration</li>
+                <li>Early literacy: alphabet letters, rhymes, storytime</li>
+                <li>Prayer, character lessons, and Bible stories</li>
+                <li>Block building, puzzles, and imaginative play</li>
+                <li>Gross motor play: climbing, running, jumping</li>
+                <li>Introduction to classroom routines and community</li>
+              </ul>
+              <a href="enroll.html" class="detail-enroll">Enroll in Twos Program →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pre-School -->
+        <div class="prog-card reveal" id="card-preschool">
+          <div class="prog-card-head">
+            <div class="prog-card-emoji">🔢</div>
+            <div class="prog-card-info">
+              <span class="prog-age-tag">3 – 4 years</span>
+              <h3>Pre-School (3s)</h3>
+              <span class="ratio-badge">📝 6:1 Ratio</span>
+            </div>
+          </div>
+          <div class="prog-card-body">
+            Laying the academic and social groundwork for Kindergarten. Letters, numbers, science, and friendship flourish in a structured, joyful classroom where every child shines.
+          </div>
+          <div class="prog-card-toggle" onclick="toggleCard('card-preschool')">
+            See what's included <span class="toggle-arrow">▼</span>
+          </div>
+          <div class="prog-card-details">
+            <div class="prog-card-details-inner">
+              <ul class="detail-list">
+                <li>Phonics, letter recognition, and early writing</li>
+                <li>Number sense, counting, and patterns</li>
+                <li>Science experiments — nature, weather, animals</li>
+                <li>Scripture memory verses and chapel time</li>
+                <li>Dramatic play, dress-up, and storytelling</li>
+                <li>STEM activities and building challenges</li>
+                <li>Spanish language introduction</li>
+              </ul>
+              <a href="enroll.html" class="detail-enroll">Enroll in Pre-School →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pre-K -->
+        <div class="prog-card reveal" id="card-prek">
+          <div class="prog-card-head">
+            <div class="prog-card-emoji">🎓</div>
+            <div class="prog-card-info">
+              <span class="prog-age-tag">4 – 5 years</span>
+              <h3>Pre-K (4s &amp; 5s)</h3>
+              <span class="ratio-badge">🌟 6:1 Ratio</span>
+            </div>
+          </div>
+          <div class="prog-card-body">
+            Our most structured program prepares children fully for Kindergarten — academically, socially, emotionally, and spiritually. Graduates leave ready and excited for the next step!
+          </div>
+          <div class="prog-card-toggle" onclick="toggleCard('card-prek')">
+            See what's included <span class="toggle-arrow">▼</span>
+          </div>
+          <div class="prog-card-details">
+            <div class="prog-card-details-inner">
+              <ul class="detail-list">
+                <li>Sight words, early reading, and writing sentences</li>
+                <li>Addition, subtraction, and number concepts</li>
+                <li>Pennsylvania K-readiness curriculum alignment</li>
+                <li>Weekly chapel and worship — songs, prayer, devotion</li>
+                <li>Social-emotional learning and conflict resolution</li>
+                <li>Field trips and community helpers studies</li>
+                <li>Portfolio tracking and parent progress conferences</li>
+              </ul>
+              <a href="enroll.html" class="detail-enroll">Enroll in Pre-K →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom CTA -->
+      <div class="text-center reveal" style="margin-top: 56px; padding: 48px 32px; background: var(--orange-light); border: 2.5px solid var(--orange); border-radius: var(--radius-xl); box-shadow: var(--shadow-md);">
+        <span style="font-size: 2.5rem; display:block; margin-bottom: 12px;">🌻</span>
+        <h2 style="margin-bottom: 10px;">Not Sure Which Program Fits?</h2>
+        <p style="color: var(--text-soft); font-weight: 600; font-size: 1rem; max-width: 500px; margin: 0 auto 24px;">
+          Come in for a tour! We'll walk you through each classroom, answer your questions, and help you find the perfect fit for your child.
+        </p>
+        <a href="enroll.html" class="btn btn-orange">Schedule a Free Tour 🎉</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <div class="footer-logo">
+          <img src="logo.png" alt="Good Life Daycare" class="logo-img" />
+          <p class="footer-tagline">Nurturing children in faith, love, and learning — in the heart of Delaware County, PA.</p>
+          <div class="footer-verse"><em>"I have come that they may have life, and have it to the full."</em><br /><span>— John 10:10</span></div>
+        </div>
+        <div class="footer-col"><h5>Explore</h5><a href="index.html">Home</a><a href="programs.html">Our Programs</a><a href="schedule.html">Daily Schedule</a><a href="families.html">Our Families</a><a href="enroll.html">Enroll Now</a></div>
+        <div class="footer-col"><h5>Programs</h5><a href="programs.html">Infant Care</a><a href="programs.html">Toddler Room</a><a href="programs.html">Twos Program</a><a href="programs.html">Pre-School (3s)</a><a href="programs.html">Pre-K (4s &amp; 5s)</a></div>
+        <div class="footer-col"><h5>Contact</h5><p>📍 Delaware County, PA</p><p>📞 (610) 555-0123</p><p>✉️ hello@goodlifedaycare.com</p><p>🕐 Mon–Fri · 6:30 AM – 6:00 PM</p><div class="footer-social"><a href="#" class="social-btn">f</a><a href="#" class="social-btn">📸</a></div></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container footer-bottom-inner"><p>&copy; 2026 Good Life Daycare. All rights reserved.</p><div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div></div></div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,237 +1,129 @@
-/* ===================================================
-   GOOD LIFE DAYCARE — Main JavaScript
-   =================================================== */
-
 'use strict';
 
-/* ---------- NAVBAR: scroll shadow + active state ---------- */
-(function initNavbar() {
-  const navbar = document.getElementById('navbar');
-  if (!navbar) return;
-
-  function onScroll() {
-    if (window.scrollY > 20) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-  }
-
+/* ---------- NAVBAR: scroll shadow ---------- */
+const navbar = document.getElementById('navbar');
+if (navbar) {
+  const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 20);
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll(); // run once on load
-})();
+  onScroll();
+}
 
 /* ---------- MOBILE MENU ---------- */
-(function initMobileMenu() {
-  const hamburger = document.getElementById('hamburger');
-  const navLinks  = document.getElementById('navLinks');
-  if (!hamburger || !navLinks) return;
-
+const hamburger = document.getElementById('hamburger');
+const navLinks  = document.getElementById('navLinks');
+if (hamburger && navLinks) {
   hamburger.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
-    hamburger.classList.toggle('open', isOpen);
-    hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    const open = navLinks.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open);
   });
-
-  // Close menu when a link is clicked
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
+  navLinks.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => {
       navLinks.classList.remove('open');
       hamburger.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  // Close on outside click
-  document.addEventListener('click', (e) => {
+      hamburger.setAttribute('aria-expanded', false);
+    })
+  );
+  document.addEventListener('click', e => {
     if (!navbar.contains(e.target)) {
       navLinks.classList.remove('open');
       hamburger.classList.remove('open');
     }
   });
-})();
+}
 
 /* ---------- SCROLL REVEAL ---------- */
-(function initReveal() {
-  // Elements to animate
-  const selectors = [
-    '.about-content',
-    '.about-visual',
-    '.program-card',
-    '.feature',
-    '.why-card',
-    '.timeline-item',
-    '.testimonial-card',
-    '.contact-card',
-    '.enroll-text',
-    '.enroll-form-wrap',
-    '.pillar',
-    '.trust-item',
-  ];
-
-  const allEls = document.querySelectorAll(selectors.join(','));
-
-  allEls.forEach((el, i) => {
-    el.classList.add('reveal');
-    // Stagger sibling cards
-    const parent = el.parentElement;
-    const siblings = parent ? [...parent.children].filter(c => c === el || c.classList.contains(el.classList[0])) : [];
-    const idx = siblings.indexOf(el);
-    if (idx > 0) {
-      el.style.transitionDelay = `${idx * 0.08}s`;
-    }
-  });
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+const revealEls = document.querySelectorAll('.reveal');
+if (revealEls.length) {
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        ro.unobserve(e.target);
       }
     });
-  }, {
-    threshold: 0.12,
-    rootMargin: '0px 0px -40px 0px'
-  });
-
-  allEls.forEach(el => observer.observe(el));
-})();
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  revealEls.forEach(el => ro.observe(el));
+}
 
 /* ---------- BACK TO TOP ---------- */
-(function initBackToTop() {
-  const btn = document.getElementById('backToTop');
-  if (!btn) return;
+const btt = document.getElementById('backToTop');
+if (btt) {
+  window.addEventListener('scroll', () =>
+    btt.classList.toggle('visible', window.scrollY > 400), { passive: true });
+  btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
 
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 400) {
-      btn.classList.add('visible');
-    } else {
-      btn.classList.remove('visible');
-    }
-  }, { passive: true });
+/* ---------- STAT COUNTER ---------- */
+document.querySelectorAll('[data-count]').forEach(el => {
+  const target = +el.dataset.count;
+  const suffix = el.closest('.stat-num')?.textContent?.replace(/\d/g,'').trim() || '+';
+  const ro = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    ro.disconnect();
+    const start = performance.now();
+    const tick = now => {
+      const p = Math.min((now - start) / 1400, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.floor(eased * target) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, { threshold: 0.8 });
+  ro.observe(el);
+});
 
-  btn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+/* ---------- PHONE FORMATTER ---------- */
+const phoneInput = document.getElementById('phone');
+if (phoneInput) {
+  phoneInput.addEventListener('input', e => {
+    let v = e.target.value.replace(/\D/g, '');
+    if (v.length >= 10)      v = `(${v.slice(0,3)}) ${v.slice(3,6)}-${v.slice(6,10)}`;
+    else if (v.length >= 6)  v = `(${v.slice(0,3)}) ${v.slice(3,6)}-${v.slice(6)}`;
+    else if (v.length >= 3)  v = `(${v.slice(0,3)}) ${v.slice(3)}`;
+    e.target.value = v;
   });
-})();
+}
 
-/* ---------- ENROLLMENT FORM ---------- */
-(function initForm() {
-  const form    = document.getElementById('enrollForm');
-  const success = document.getElementById('formSuccess');
-  if (!form || !success) return;
-
-  form.addEventListener('submit', (e) => {
+/* ---------- ENROLL FORM ---------- */
+const form    = document.getElementById('enrollForm');
+const success = document.getElementById('formSuccess');
+if (form && success) {
+  form.addEventListener('submit', e => {
     e.preventDefault();
-
-    // Basic validation feedback
-    const required = form.querySelectorAll('[required]');
     let valid = true;
-
-    required.forEach(field => {
-      field.style.borderColor = '';
-      if (!field.value.trim()) {
-        field.style.borderColor = '#e74c3c';
-        valid = false;
-      }
+    form.querySelectorAll('[required]').forEach(f => {
+      f.style.borderColor = '';
+      if (!f.value.trim()) { f.style.borderColor = '#E53935'; valid = false; }
     });
-
     if (!valid) return;
 
-    // Simulate submission (replace with real API call)
-    const submitBtn = form.querySelector('[type="submit"]');
-    submitBtn.textContent = 'Sending…';
-    submitBtn.disabled = true;
+    const btn = form.querySelector('[type="submit"]');
+    btn.textContent = 'Sending… 🌻';
+    btn.disabled = true;
 
     setTimeout(() => {
       form.style.display = 'none';
       success.style.display = 'block';
-
-      // Scroll success into view
       success.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, 1200);
   });
+  form.querySelectorAll('input,select,textarea').forEach(f =>
+    f.addEventListener('input', () => f.style.borderColor = ''));
+}
 
-  // Clear error highlight on input
-  form.querySelectorAll('input, select, textarea').forEach(field => {
-    field.addEventListener('input', () => {
-      field.style.borderColor = '';
-    });
-  });
-})();
+/* ---------- PROGRAM CARD ACCORDION ---------- */
+window.toggleCard = function(id) {
+  const card = document.getElementById(id);
+  if (!card) return;
+  const isOpen = card.classList.contains('open');
+  // close all first
+  document.querySelectorAll('.prog-card.open').forEach(c => c.classList.remove('open'));
+  // open if wasn't open
+  if (!isOpen) card.classList.add('open');
+};
 
-/* ---------- PHONE FORMATTING ---------- */
-(function initPhoneFormat() {
-  const phoneInput = document.getElementById('phone');
-  if (!phoneInput) return;
-
-  phoneInput.addEventListener('input', (e) => {
-    let val = e.target.value.replace(/\D/g, '');
-    if (val.length >= 10) {
-      val = `(${val.slice(0,3)}) ${val.slice(3,6)}-${val.slice(6,10)}`;
-    } else if (val.length >= 6) {
-      val = `(${val.slice(0,3)}) ${val.slice(3,6)}-${val.slice(6)}`;
-    } else if (val.length >= 3) {
-      val = `(${val.slice(0,3)}) ${val.slice(3)}`;
-    }
-    e.target.value = val;
-  });
-})();
-
-/* ---------- SMOOTH ACTIVE NAV LINK ---------- */
-(function initActiveNav() {
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a:not(.btn-nav)');
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navLinks.forEach(link => {
-          link.classList.toggle(
-            'active',
-            link.getAttribute('href') === `#${entry.target.id}`
-          );
-        });
-      }
-    });
-  }, { threshold: 0.35 });
-
-  sections.forEach(section => observer.observe(section));
-})();
-
-/* ---------- STATS COUNTER ANIMATION ---------- */
-(function initCounters() {
-  const stats = document.querySelectorAll('.stat strong');
-  if (!stats.length) return;
-
-  const targets = {
-    '15+': { num: 15, suffix: '+' },
-    '4:1': { num: null, suffix: '' },
-    '100+': { num: 100, suffix: '+' },
-  };
-
-  function animateCount(el, target, suffix, duration) {
-    const start = performance.now();
-    const update = (now) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3); // ease out cubic
-      el.textContent = Math.floor(eased * target) + suffix;
-      if (progress < 1) requestAnimationFrame(update);
-    };
-    requestAnimationFrame(update);
-  }
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      observer.unobserve(entry.target);
-      const text = entry.target.textContent;
-      const data = targets[text];
-      if (data && data.num !== null) {
-        animateCount(entry.target, data.num, data.suffix, 1500);
-      }
-    });
-  }, { threshold: 0.8 });
-
-  stats.forEach(stat => observer.observe(stat));
-})();
+/* ---------- SCHEDULE BLOCK EXPAND ---------- */
+window.toggleSched = function(el) {
+  el.classList.toggle('expanded');
+};

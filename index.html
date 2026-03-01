@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
 </head>
 <body>
 
@@ -16,11 +16,7 @@
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#" class="logo">
-        <div class="logo-icon">✦</div>
-        <div class="logo-text">
-          <span class="logo-main">Good Life</span>
-          <span class="logo-sub">Daycare</span>
-        </div>
+        <img src="logo.png" alt="Good Life Daycare" class="logo-img" />
       </a>
       <nav class="nav-links" id="navLinks">
         <a href="#about">About</a>
@@ -38,11 +34,6 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero" id="home">
-    <div class="hero-shapes">
-      <div class="shape shape-1"></div>
-      <div class="shape shape-2"></div>
-      <div class="shape shape-3"></div>
-    </div>
     <div class="container hero-inner">
       <div class="hero-text">
         <div class="hero-badge">
@@ -84,9 +75,8 @@
         </div>
       </div>
       <div class="hero-visual">
-        <div class="hero-card hero-card--main">
-          <div class="card-emoji">🌟</div>
-          <p>Faith-Based Learning</p>
+        <div class="hero-mascot">
+          <img src="logo.png" alt="Good Life Daycare Sunflower" class="mascot-img" />
         </div>
         <div class="hero-card hero-card--a">
           <div class="card-emoji">🎨</div>
@@ -100,17 +90,15 @@
           <div class="card-emoji">🌱</div>
           <p>Healthy Growth</p>
         </div>
-        <div class="hero-illustration">
-          <div class="illus-sun">☀️</div>
-          <div class="illus-cloud illus-cloud-1">☁️</div>
-          <div class="illus-cloud illus-cloud-2">☁️</div>
-          <div class="illus-house">🏡</div>
+        <div class="hero-card hero-card--d">
+          <div class="card-emoji">🙏</div>
+          <p>Faith &amp; Love</p>
         </div>
       </div>
     </div>
     <div class="hero-wave">
       <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#fff9f0"/>
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#FF8F00"/>
       </svg>
     </div>
   </section>
@@ -165,7 +153,7 @@
           </div>
         </div>
         <div class="about-content">
-          <div class="section-label">Who We Are</div>
+          <div class="section-label label-teal">Who We Are</div>
           <h2 class="section-title">More Than Childcare —<br /><span class="highlight">A Community of Love</span></h2>
           <p class="about-desc">
             Good Life Daycare was founded on the belief that every child is a gift from God and deserves to be raised in an environment that nurtures their whole being — mind, body, and spirit.
@@ -206,7 +194,7 @@
   <section class="programs section" id="programs">
     <div class="container">
       <div class="section-header">
-        <div class="section-label">Age-Appropriate Programs</div>
+        <div class="section-label label-purple">Age-Appropriate Programs</div>
         <h2 class="section-title">A Place to Learn at<br /><span class="highlight">Every Stage</span></h2>
         <p class="section-subtitle">Each program is carefully designed to meet children where they are developmentally — with joy, intention, and faith at the center.</p>
       </div>
@@ -291,7 +279,7 @@
     <div class="container">
       <div class="why-grid">
         <div class="why-content">
-          <div class="section-label">Why Good Life?</div>
+          <div class="section-label label-green">Why Good Life?</div>
           <h2 class="section-title">The Difference You Can<br /><span class="highlight">Feel From Day One</span></h2>
           <p class="why-desc">
             We hear it from families over and over: the moment they walk through our doors, they know. Our staff greets every child by name, our hallways are filled with laughter, and our hearts are rooted in Christ's love.
@@ -373,7 +361,7 @@
   <section class="schedule section" id="schedule">
     <div class="container">
       <div class="section-header">
-        <div class="section-label">A Day at Good Life</div>
+        <div class="section-label label-pink">A Day at Good Life</div>
         <h2 class="section-title">Structure, Play &amp; <span class="highlight">Purpose</span></h2>
         <p class="section-subtitle">Every hour is thoughtfully planned to balance learning, faith, play, and rest — so children thrive and parents feel at peace.</p>
       </div>
@@ -458,7 +446,7 @@
   <section class="testimonials section" id="testimonials">
     <div class="container">
       <div class="section-header">
-        <div class="section-label">Families Love Us</div>
+        <div class="section-label label-pink">Families Love Us 💛</div>
         <h2 class="section-title">Hear From the <span class="highlight">Parents</span></h2>
       </div>
       <div class="testimonials-grid">
@@ -625,7 +613,7 @@
   <section class="contact section" id="contact">
     <div class="container">
       <div class="section-header">
-        <div class="section-label">Find Us</div>
+        <div class="section-label label-teal">Find Us 📍</div>
         <h2 class="section-title">We're Right Here in <span class="highlight">Delaware County</span></h2>
       </div>
       <div class="contact-grid">
@@ -673,11 +661,7 @@
       <div class="container footer-inner">
         <div class="footer-brand">
           <div class="logo">
-            <div class="logo-icon">✦</div>
-            <div class="logo-text">
-              <span class="logo-main">Good Life</span>
-              <span class="logo-sub">Daycare</span>
-            </div>
+            <img src="logo.png" alt="Good Life Daycare" class="logo-img" style="height:60px;" />
           </div>
           <p class="footer-tagline">Nurturing children in faith, love, and learning — in the heart of Delaware County, PA.</p>
           <div class="footer-verse">
